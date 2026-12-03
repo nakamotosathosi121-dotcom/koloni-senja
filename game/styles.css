@@ -1,0 +1,44 @@
+/* Koloni Senja — page frame only. The game itself is drawn on the canvas;
+   this file just centres it on a dusk background and hides the helpers. */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #241f2e;
+}
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Test output (?selftest=1 / ?autoplay=1): plain text over the game. */
+#selftest, #autoplay {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  max-width: 90%;
+  max-height: 46%;
+  overflow: auto;
+  margin: 0;
+  padding: 10px 12px;
+  background: rgba(20, 12, 6, 0.88);
+  color: #f7ead0;
+  font: 15px/1.5 ui-monospace, Menlo, monospace;
+  white-space: pre-wrap;
+  border-radius: 8px;
+}
+#selftest[hidden], #autoplay[hidden] {
+  display: none;
+}
