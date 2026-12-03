@@ -67,7 +67,11 @@ dengan yang dikomit (repo koloni-senja, commit pertama).
 ## Uji clean-env (grader-like)
 - Salinan repo read-only + CWD read-only, MAKEFUN_OUTPUT_DIR ke dir kosong,
   `node main.ts`, 2 run → exit 0, dossier.json + output byte-identik.
-  (Detail sha256/ukuran di laporan build ke Rio utama.)
+  dossier.json 536.589 byte (≤ 1,5 MiB), sha256
+  `4a96fc0bcd64298689a1121c81c4e879b0131deab8cc20373d3d1052352ba3e4`
+  (sama di kedua run); `diff -r` kedua output kosong. Karena CWD read-only
+  dan run tetap exit 0, main.ts terbukti tidak menulis ke CWD — kontrol
+  negatif implisit: penulisan ke CWD akan gagal EACCES di setup ini.
 
 ## Secret scan
 - `grep` pola kunci/token/kredensial di seluruh repo (di luar vendor/):
